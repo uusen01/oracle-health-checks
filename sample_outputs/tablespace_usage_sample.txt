@@ -1,0 +1,16 @@
+SQL> @tablespace_usage.sql
+
+===================== PERMANENT TABLESPACE USAGE ========================
+
+TABLESPACE_NAME           ALLOC_GB      USED_GB      FREE_GB       MAX_GB PCT_USED_ALLOC PCT_USED_OF_MAX STATUS_F
+---------------------- ----------- ------------ ------------ ------------ -------------- --------------- --------
+APP_DATA                    120.00       111.40         8.60       128.00           92.8            87.0 ALERT
+APP_INDEX                    64.00        49.20        14.80        96.00           76.9            51.3 OK
+USERS                        10.00         3.10         6.90        32.00           31.0             9.7 OK
+SYSAUX                         8.00         6.05         1.95        16.00           75.6            37.8 OK
+SYSTEM                         4.00         2.40         1.60         4.00           60.0            60.0 OK
+
+(status_flag = ALERT means PCT_USED_OF_MAX >= 85%)
+
+-- Read: APP_DATA is the one to act on -- 87% of its autoextend ceiling.
+-- Add a datafile or raise MAXSIZE before it blocks inserts (ORA-01653).

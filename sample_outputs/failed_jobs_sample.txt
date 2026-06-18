@@ -1,0 +1,26 @@
+SQL> @failed_jobs.sql
+
+=========== FAILED SCHEDULER JOB RUNS (LAST 7 DAYS) ============
+
+OWNER              JOB_NAME                       STATUS     RUN_TIME              ERROR# ERROR_TEXT
+------------------ ------------------------------ ---------- ------------------- ------- --------------------------------------------------
+APP_OWNER          JOB_PURGE_SCAN_HISTORY         FAILED     2026-06-17 01:00:03   12801 ORA-12801: error signaled in parallel query
+                                                                                          server P004 / ORA-01652: unable to extend temp
+APP_OWNER          JOB_PURGE_SCAN_HISTORY         FAILED     2026-06-16 01:00:02   12801 ORA-12801: error signaled in parallel query
+                                                                                          server P002 / ORA-01652: unable to extend temp
+
+============== DISABLED / BROKEN SCHEDULER JOBS =========================
+
+OWNER              JOB_NAME                       ENABLED STATE        FAILURE_COUNT LAST_START
+------------------ ------------------------------ ------- ------------ ------------- ----------------
+APP_OWNER          JOB_PURGE_SCAN_HISTORY         TRUE    SCHEDULED                2 2026-06-17 01:00
+RPT_OWNER          JOB_WEEKLY_ROLLUP              FALSE   DISABLED                 0 2026-06-09 23:00
+
+============== LEGACY DBMS_JOB FAILURES (IF ANY) =======================
+
+(no rows selected)
+
+-- Read: the nightly purge job has failed two nights running on TEMP exhaustion
+-- (ORA-01652). After failure 16 it will go BROKEN and stop. Fix root cause
+-- (size TEMP or lower job parallelism), then re-run. JOB_WEEKLY_ROLLUP is
+-- intentionally DISABLED -- confirm that is expected, not an accident.

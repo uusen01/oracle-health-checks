@@ -1,0 +1,21 @@
+# SQL*Plus / SQLcl run artifacts
+*.log
+*.lst
+*.trc
+*.spool
+spool/
+run_all.sql
+
+# Local connection details — never commit credentials or tnsnames
+tnsnames.ora
+sqlnet.ora
+*.env
+login.sql
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

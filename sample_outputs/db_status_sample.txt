@@ -1,0 +1,23 @@
+SQL> @db_status.sql
+
+============================ INSTANCE STATUS ============================
+
+INSTANCE_NAME    STATUS       STARTUP_TIME         UPTIME_DAYS UPTIME_HOURS DATABASE_STATUS
+---------------- ------------ ------------------- ----------- ------------ -----------------
+ORADEMO1         OPEN         2026-06-02 03:14:07          15        372.6  ACTIVE
+
+============================ DATABASE STATE =============================
+
+DB_NAME    DATABASE_ROLE      OPEN_MODE    LOG_MODE       FORCE_LOGGING PROTECTION_MODE      CREATED
+---------- ------------------ ------------ -------------- ------------- -------------------- ----------
+ORADEMO    PRIMARY            READ WRITE   ARCHIVELOG     YES           MAXIMUM PERFORMANCE  2024-09-11
+
+===================== CLUSTER INSTANCES (RAC-AWARE) =====================
+
+   INST_ID INSTANCE_NAME    HOST_NAME            STATUS       STARTUP_TIME
+---------- ---------------- -------------------- ------------ ----------------
+         1 ORADEMO1         db-node-01           OPEN         2026-06-02 03:14
+         2 ORADEMO2         db-node-02           OPEN         2026-06-02 03:15
+
+-- Read: instance OPEN, ARCHIVELOG + FORCE_LOGGING on (backup/DR ready),
+-- 15-day uptime confirms no unplanned restart, both RAC nodes OPEN.

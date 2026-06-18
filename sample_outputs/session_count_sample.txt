@@ -1,0 +1,31 @@
+SQL> @session_count.sql
+
+============= SESSION / PROCESS LIMITS (HEADROOM CHECK) ================
+
+RESOURCE_NAME          CURRENT_UTIL   MAX_UTIL LIMIT_VALUE  PCT_USED
+---------------------- ------------ ---------- ------------ --------
+processes                       348        402 600              58.0
+sessions                        372        448 922              40.3
+
+===================== SESSION COUNT BY STATUS ==========================
+
+   INST_ID STATUS       SESSIONS
+---------- ------------ --------
+         1 ACTIVE             36
+         1 INACTIVE          214
+         2 ACTIVE             22
+         2 INACTIVE          100
+
+============== TOP SESSION OWNERS (BY USER + PROGRAM) ==================
+
+USERNAME             PROGRAM                        SESSIONS
+-------------------- ------------------------------ --------
+APP_POOL             JDBC Thin Client                    180
+RPT_POOL             JDBC Thin Client                     64
+ETL_LOADER           sqlldr.exe                            8
+ADMIN_USER           sqlplus.exe                           3
+
+-- Read: 348/600 processes used -- healthy headroom. But 314 INACTIVE sessions,
+-- 180 of them from APP_POOL, is high. Watch for a connection-pool leak: if
+-- inactive count climbs over days without active load, the pool is not
+-- releasing connections.

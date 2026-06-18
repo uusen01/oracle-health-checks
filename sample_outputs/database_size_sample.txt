@@ -1,0 +1,39 @@
+SQL> @database_size.sql
+
+========================= DATABASE SIZE SUMMARY =========================
+
+COMPONENT                   SIZE_GB
+------------------------ ----------
+Datafiles (permanent)        206.00
+Tempfiles                     32.00
+Online redo logs               6.00
+Free space (in datafiles)     33.85
+
+=================== USED SPACE BY TABLESPACE (SEGMENTS) =================
+
+TABLESPACE_NAME             USED_GB PCT_OF_DB
+------------------------ ---------- ---------
+APP_DATA                     111.40      64.5
+APP_INDEX                     49.20      28.5
+SYSAUX                         6.05       3.5
+USERS                          3.10       1.8
+SYSTEM                         2.40       1.4
+
+===================== TOP 10 LARGEST SEGMENTS ==========================
+
+OWNER              SEGMENT_NAME                 SEGMENT_TYPE     SIZE_GB
+------------------ ---------------------------- -------------- ---------
+APP_OWNER          MAIL_EVENT_FACT              TABLE             41.20
+APP_OWNER          MAIL_EVENT_FACT_PK           INDEX             14.60
+APP_OWNER          SCAN_HISTORY                 TABLE             18.90
+APP_OWNER          SCAN_HISTORY_IX1             INDEX              9.70
+APP_OWNER          ADDRESS_DIM                  TABLE              7.30
+APP_OWNER          ROUTE_DIM                    TABLE              4.10
+APP_OWNER          SCAN_HISTORY_IX2             INDEX              3.80
+APP_OWNER          AUDIT_LOG                    TABLE              3.05
+APP_OWNER          ADDRESS_DIM_PK               INDEX              2.40
+APP_OWNER          ROUTE_DIM_PK                 INDEX              1.55
+
+-- Read: ~238 GB allocated, APP_DATA dominates at 64.5%. MAIL_EVENT_FACT and
+-- SCAN_HISTORY drive growth -- candidates for partitioning/archiving.
+-- Capture weekly to trend growth for capacity planning.

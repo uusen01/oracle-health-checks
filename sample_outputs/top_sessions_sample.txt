@@ -1,0 +1,25 @@
+SQL> @top_sessions.sql
+
+================== TOP ACTIVE SESSIONS BY I/O (LIVE) ====================
+
+SESSION_ID     USERNAME         STATUS   WAIT_EVENT                          SECS    LOGICAL_IO   PHYSICAL_IO SQL_ID         SQL_TEXT
+-------------- ---------------- -------- ------------------------------ --------- ------------- ------------- -------------- ----------------------------------------
+1:330,1145     BATCH_USER       ACTIVE   db file scattered read                 3    48,210,665     2,104,338 8gk2yq3m1xr4a SELECT /*+ FULL(f) */ COUNT(*) FROM mail_e
+1:418,2207     APP_USER         ACTIVE   enq: TX - row lock contention        742       210,554            12 d92mfk1qpw7za UPDATE mail_event_fact SET status = :1 WHE
+2:221,5567     RPT_POOL         ACTIVE   ON CPU / no wait                       0     6,884,201       402,110 c7h0wn5pq9d2x SELECT route_id, SUM(pieces) FROM scan_his
+1:903,1180     ETL_LOADER       ACTIVE   direct path write                      1     1,220,940       880,455 a1b9zk4tr6m8s INSERT /*+ APPEND */ INTO scan_history SEL
+
+================ ACTIVE SESSIONS GROUPED BY WAIT EVENT =================
+
+WAIT_EVENT2                        SESSIONS
+---------------------------------- --------
+ON CPU / no wait                         21
+db file scattered read                    8
+enq: TX - row lock contention             2
+direct path write                         2
+log file sync                             1
+
+-- Read: top consumer is BATCH_USER running a FULL table scan on
+-- mail_event_fact (48M logical reads, "db file scattered read") -- a missing
+-- index or bad hint. The TX row-lock waits tie back to the same blocking chain
+-- from blocking_sessions.sql. Tune sql_id 8gk2yq3m1xr4a first.

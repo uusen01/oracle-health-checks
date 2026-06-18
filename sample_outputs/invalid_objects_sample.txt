@@ -1,0 +1,29 @@
+SQL> @invalid_objects.sql
+
+=============== INVALID OBJECT COUNT BY OWNER AND TYPE ==================
+
+OWNER                OBJECT_TYPE             CNT
+-------------------- ------------------ --------
+APP_OWNER            PACKAGE BODY              3
+APP_OWNER            VIEW                      2
+RPT_OWNER            TRIGGER                   1
+
+===================== INVALID OBJECT DETAIL =============================
+
+OWNER                OBJECT_TYPE        OBJECT_NAME                    LAST_DDL
+-------------------- ------------------ ------------------------------ -------------------
+APP_OWNER            PACKAGE BODY       PKG_MAIL_EVENTS                2026-06-16 22:10:44
+APP_OWNER            PACKAGE BODY       PKG_ROUTE_CALC                 2026-06-16 22:10:45
+APP_OWNER            PACKAGE BODY       PKG_SCAN_LOAD                  2026-06-16 22:10:45
+APP_OWNER            VIEW               V_DAILY_VOLUME                 2026-06-16 22:11:02
+APP_OWNER            VIEW               V_ROUTE_SUMMARY                2026-06-16 22:11:02
+RPT_OWNER            TRIGGER            TRG_AUDIT_SCAN                 2026-06-16 22:12:18
+
+=============== RECOMMENDED RECOMPILE (REVIEW BEFORE RUN) ===============
+-- To recompile all invalid objects schema-wide, review and then run:
+--   EXEC DBMS_UTILITY.COMPILE_SCHEMA(schema => '<SCHEMA_NAME>', compile_all => FALSE);
+-- Or use utlrp.sql ($ORACLE_HOME/rdbms/admin/utlrp.sql) after patching.
+
+-- Read: all invalids share a 2026-06-16 22:10 timestamp -- they went invalid
+-- during last night's deployment. Recompile APP_OWNER first; if any fail to
+-- compile, that is a real dependency break to investigate, not auto-heal noise.

@@ -1,0 +1,21 @@
+SQL> @temp_usage.sql
+
+======================= TEMP TABLESPACE USAGE ==========================
+
+TABLESPACE_NAME           TOTAL_GB      USED_GB      FREE_GB PCT_USED
+---------------------- ----------- ------------ ------------ --------
+TEMP                         32.00        21.75        10.25     68.0
+
+=================== TOP TEMP CONSUMERS (LIVE SESSIONS) ==================
+
+USERNAME           SID_SERIAL        INST_ID    TEMP_MB TEMP_TS    SQL_ID
+------------------ -------------- ---------- ---------- ---------- --------------
+RPT_BATCH          412,8891                1     14,336 TEMP       8gk2yq3m1xr4a
+RPT_BATCH          655,2034                1      4,096 TEMP       8gk2yq3m1xr4a
+APP_USER           221,5567                2      2,048 TEMP       c7h0wn5pq9d2x
+ETL_LOADER         903,1180                1      1,024 TEMP       a1b9zk4tr6m8s
+
+-- Read: TEMP at 68% is fine, but one RPT_BATCH session (sql_id 8gk2yq3m1xr4a)
+-- holds 14 GB -- a large sort/hash. If TEMP climbs toward full, tune that SQL
+-- (check the plan for a missing index driving a big sort) rather than just
+-- adding tempfiles.

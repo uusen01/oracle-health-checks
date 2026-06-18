@@ -1,0 +1,25 @@
+SQL> @blocking_sessions.sql
+
+===================== BLOCKER -> WAITER CHAINS ==========================
+
+WAITER             WAITER_USER      BLOCKER            BLOCKER_USER     WAIT_EVENT                   WAIT_SECS BLK_STATUS
+------------------ ---------------- ------------------ ---------------- ---------------------------- --------- ----------
+1:418,2207         APP_USER         1:330,1145         BATCH_USER       enq: TX - row lock contention       742 VALID
+1:512,9980         APP_USER         1:330,1145         BATCH_USER       enq: TX - row lock contention       515 VALID
+
+===================== LOCKED OBJECTS (DETAIL) ==========================
+
+SESSION_ID         USERNAME         OBJECT_NAME                  LOCK_MODE
+------------------ ---------------- ---------------------------- --------------
+1:330,1145         BATCH_USER       APP_OWNER.MAIL_EVENT_FACT    Exclusive
+1:418,2207         APP_USER         APP_OWNER.MAIL_EVENT_FACT    Row-X
+1:512,9980         APP_USER         APP_OWNER.MAIL_EVENT_FACT    Row-X
+
+===================== KILL TEMPLATE (DO NOT RUN BLINDLY) ================
+-- Confirm with the application owner first, then:
+--   ALTER SYSTEM KILL SESSION '<sid>,<serial#>,@<inst_id>' IMMEDIATE;
+
+-- Read: session 330,1145 (BATCH_USER) holds an exclusive lock on
+-- MAIL_EVENT_FACT and is blocking two APP_USER sessions for 12+ minutes -- a
+-- batch job that did not commit. Root blocker is not itself waiting. Confirm
+-- with the batch owner, then commit/kill 330,1145 to clear the chain.

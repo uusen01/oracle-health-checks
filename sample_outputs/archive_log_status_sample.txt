@@ -1,0 +1,44 @@
+SQL> @archive_log_status.sql
+
+========================= ARCHIVELOG MODE ==============================
+
+LOG_MODE       FORCE_LOGGING CHECKED_AT
+-------------- ------------- -------------------
+ARCHIVELOG     YES           2026-06-17 06:00:11
+
+===================== ARCHIVE DESTINATION STATUS =======================
+
+DEST_ID TARGET     STATUS       DESTINATION                              ERROR
+------- ---------- ------------ ---------------------------------------- ----------
+      1 PRIMARY    VALID        USE_DB_RECOVERY_FILE_DEST
+     11 STANDBY    VALID        STANDBY_ALIAS
+
+================= FAST RECOVERY AREA (FRA) USAGE =======================
+
+NAME                                       LIMIT_GB    USED_GB PCT_USED
+---------------------------------------- ---------- ---------- --------
+/u01/app/oracle/fast_recovery_area           200.00     118.40     59.2
+
+-- FRA breakdown by file type:
+FILE_TYPE                PCT_USED PCT_RECLAIMABLE    FILES
+------------------------ -------- --------------- --------
+ARCHIVED LOG                 38.6            22.1      164
+BACKUP PIECE                 18.9             0.0       42
+FLASHBACK LOG                 1.7             1.7        6
+
+============= ARCHIVE LOG GENERATION (LAST 7 DAYS) ====================
+
+DAY              LOGS        GB
+------------ -------- ---------
+2026-06-17         18      9.20
+2026-06-16         52     27.60
+2026-06-15         49     25.10
+2026-06-14         21     10.40
+2026-06-13         48     24.80
+2026-06-12         51     26.30
+2026-06-11         47     23.90
+
+-- Read: ARCHIVELOG on, both destinations VALID (standby is shipping). FRA at
+-- 59% with 22% reclaimable -- healthy. Weekday generation ~25 GB/day vs weekend
+-- ~10 GB tracks business load. Watch FRA: if PCT_USED nears 100 the archiver
+-- stalls (ORA-00257) and the database hangs.

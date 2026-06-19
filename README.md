@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="screenshots/oracle-health-checks-banner.png" width="100%">
+</p>
+
 # Oracle Health Checks
 
 A curated set of **read-only SQL\*Plus scripts** for the daily operational health
